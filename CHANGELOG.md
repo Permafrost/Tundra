@@ -1,3 +1,34 @@
+# 0.0.39 (2026-12-14)
+
+* add `./code/jars/jaxb-api-2.3.1.jar` as this functionality is depended on but has been removed in webMethods 12.1
+* add `config/whitelistclasses.xml` to whitelist Tundra exception classes
+* add `tundra.support.system:backup` to save a backup of the given IntegrationServer directories to the following directory and filename: `./backup/system/<directory>/TUNDRA_SYSTEM_BACKUP_<directory>_<datetime>.zip`, disabled by default
+* add `tundra.transport:log` to log the transport information returned by `pub.flow:getTransportInfo` to the server log as a minified JSON string
+* change `./pub/assets` to be accessible by Default ACL
+* change `./pub/message/format/index.dsp` to use toggle icon to display message format enabled / disabled status
+* change `./pub/service/statistics.dsp` to show start and end datetime, and duration of sampling
+* change `tundra.bytes:normalize` service comment to note that input streams are read completely then closed by this service
+* change `tundra.content:translate` to use separate branch step for when `$content` is returned directly from the translation service for clarity
+* change `tundra.content:translate`, `tundra.document:translate`, and `tundra.list.document:translate` to support the translation service returning a translation as either an IData document or String or byte[] or InputStream object
+* change `tundra.file:gzip`, `tundra.file:process`, `tundra.file:read`, and `tundra.file:zip` to support specifying the buffer
+* change `tundra.http:client` to silently support the following additional inputs, which if exist in the pipeline are passed through to the call to `pub.client:http` which implements the HTTP request: `keyStoreAlias`, `keyAlias`, `hostNameVerification`, `cipherSuites`, and `checkCRL`
+* change `tundra.list.document:group` to support new input `$group.sorting` to specify the type of sorting applied to the returned list of groups, and is a choice of the following: `ascending` will sort the groups in ascending order and is the default (for   backwards-compatability), `descending` will sort the groups in descending order, and `none` will not sort the groups thus retaining the original input order
+* change `tundra.message:receive` to support optionally specifying the HTTP response code returned on success in the package configuration setting `feature/message/receive/response/code`
+* change `tundra.schedule:create` to allow a start.delay to be specified which delays the start of the scheduled task by the given XML duration
+* change `tundra.service:invoke` to return `$duration` in nanosecond precision
+* change `tundra.string:normalize` service comment to note that input streams are read completely then closed by this service
+* change `tundra.support.log:purge` to prefix scheduled task description with package name
+* change all `list.dsp` files to be named `index.dsp` for consistency
+* change diagnostic thread name feature to be enabled by default
+* change MIME type parsing methods to support malformed MIME type strings
+* change Service Usage and Content Filtering features to be enabled by default
+* fix `tundra.configuration:get` service comment typo
+* fix `tundra.configuration:get` to work correctly and not loop infinitely when resolving variable substitution keys using the `tundra.system:reflect` output document `$system/reference/datetime`
+* fix `tundra.content:translate` to not drop `TN_parms` if it exists
+* fix `tundra.smtp:send` to correctly use the provided `$email.message/transport`
+* fix `tundra.system:reflect` to not throw an exception when secure global variables are missing their values
+* upgrade `snakeyaml` dependency from v1.23 to v2.3
+
 # 0.0.38 (2024-07-03)
 
 * add `tundra.smtp:send` for sending emails via SMTP
